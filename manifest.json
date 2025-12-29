@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Meta Ads Video Link Copier",
+  "version": "1.0",
+  "description": "Adds a context menu to copy video links in Meta Ads Library.",
+  "permissions": [
+    "contextMenus",
+    "clipboardWrite"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "host_permissions": [
+    "https://www.facebook.com/ads/library/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/ads/library/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}
